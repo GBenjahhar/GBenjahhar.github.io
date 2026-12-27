@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghita Benjahhar | Aspiring AI Engineer</title>
+<meta name="description" content="Portfolio of Ghita Benjahhar, computer science student training as an AI engineer, focused on agentic design with Python and LangChain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF1F5; --surface:#FFFFFF; --ink:#18233A; --muted:#55627A;
+  --line:#D2D9E4; --accent:#2F4BFF; --accent-ink:#FFFFFF; --ok:#17806A;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#10172A; --surface:#18223B; --ink:#E8EDF7; --muted:#9AA8C4;
+    --line:#2A3858; --accent:#7C90FF; --accent-ink:#10172A; --ok:#5FD1B5; color-scheme: dark; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:400 1.0625rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+header.nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px;flex-wrap:wrap}
+.nav strong{font-family:"Bricolage Grotesque",sans-serif;font-size:1.15rem}
+.nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;font-weight:500}
+.nav a:hover{color:var(--accent)}
+
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;padding:56px 0 72px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;letter-spacing:-.02em}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:34em;margin:20px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:500;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+.btn:hover{filter:brightness(1.08)}
+
+.loop{background:var(--surface);border:2px solid var(--ink);border-radius:10px;padding:22px}
+.loop h2{font-size:1rem;margin-bottom:4px}
+.loop small{color:var(--muted)}
+.loop ol{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.loop li{display:flex;gap:12px;align-items:baseline;padding:10px 12px;border-radius:6px;border:1px solid var(--line);transition:background .3s,border-color .3s}
+.loop li b{font-family:"Bricolage Grotesque",sans-serif;min-width:5.5em}
+.loop li span{color:var(--muted);font-size:.95rem}
+.loop li.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.loop li.on span{color:var(--accent-ink)}
+
+section{padding:56px 0;border-top:1px solid var(--line)}
+section .wrap{padding:0}
+section h2{font-size:2rem;margin-bottom:24px}
+.two{display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
+.two h2{margin-bottom:16px}
+.skillgroup{margin-bottom:22px}
+.skillgroup h3{font-size:1.05rem;margin-bottom:10px}
+.skills{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.skills li{padding:6px 14px;border:1.5px solid var(--ink);border-radius:999px;font-weight:500}
+.skills li.learning{border-style:dashed;border-color:var(--muted);color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px}
+.card h3{font-size:1.4rem;margin-bottom:10px}
+.card p{margin:0 0 12px;color:var(--muted)}
+.card ul{margin:0 0 14px;padding-left:20px}
+.card li{margin-bottom:6px}
+.tag{font-size:.9rem;color:var(--ok);font-weight:500}
+.timeline{list-style:none;margin:0 0 32px;padding:0;border-left:3px solid var(--accent)}
+.timeline li{padding:0 0 22px 22px}
+.timeline b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.1rem}
+.timeline span{display:block;color:var(--muted);font-size:.95rem}
+.timeline ul{margin:6px 0 0;padding-left:18px}
+.sub{font-size:1.15rem;margin:0 0 14px}
+.contact{display:grid;gap:10px;font-size:1.1rem}
+footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+@media (max-width:760px){
+  .hero,.two{grid-template-columns:1fr}
+  .hero{padding-top:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.loop li{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <strong>Ghita Benjahhar</strong>
+    <nav aria-label="Main"><ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Computer science student learning to build AI agents.</h1>
+        <p class="lead">I'm Ghita, a computer science student in Las Vegas. I'm training as an AI engineer, focusing on agentic design with Python and LangChain, and I'm looking for a junior AI engineer role.</p>
+        <div class="btns">
+          <a class="btn primary" href="#contact">Get in touch</a>
+          <a class="btn ghost" href="resume.pdf">Download resume</a>
+        </div>
+      </div>
+      <aside class="loop" aria-label="How an AI agent works">
+        <h2>The agent loop</h2>
+        <small>The pattern I'm learning to build</small>
+        <ol id="loop">
+          <li><b>Observe</b><span>Read the goal and the current state</span></li>
+          <li><b>Plan</b><span>Choose the next step and the tool for it</span></li>
+          <li><b>Act</b><span>Call the tool and collect the result</span></li>
+          <li><b>Reflect</b><span>Check the result, then repeat or stop</span></li>
+        </ol>
+      </aside>
+    </div>
+
+    <section id="about"><div class="wrap two">
+      <div><h2>About me</h2></div>
+      <div>
+        <p>I'm finishing my Bachelor of Computer Science at the University of Nevada, Las Vegas (expected May 2027). I earned my Associate of Arts in Computer Science at the College of Southern Nevada with a 3.9 GPA.</p>
+        <p>I'm now enrolled in the Certified AI Career Accelerator, an AI engineering bootcamp, where I'm learning to build applications on large language models. I'm focusing on agentic systems: agents that break a task into steps, call tools, and check their own work.</p>
+        <p>Before computer science, I worked with engineering and financial data at the Ministry of Transportation in Morocco, so I'm used to careful analysis, clear reports, and working with teams. I speak English, French, and Arabic.</p>
+      </div>
+    </div></section>
+
+    <section id="skills"><div class="wrap">
+      <h2>Skills</h2>
+      <div class="skillgroup">
+        <h3>AI engineering</h3>
+        <ul class="skills">
+          <li>Python</li>
+          <li>LangChain</li>
+          <li>Agentic design</li>
+          <li>AI coding agents (Claude Code)</li>
+          <li>Git and GitHub</li>
+          <li class="learning">Learning now: machine learning</li>
+        </ul>
+      </div>
+      <div class="skillgroup">
+        <h3>Software development</h3>
+        <ul class="skills">
+          <li>C++</li>
+          <li>Object-oriented programming</li>
+          <li>SQL (basic)</li>
+          <li>Software development fundamentals</li>
+        </ul>
+      </div>
+      <div class="skillgroup">
+        <h3>Data and tools</h3>
+        <ul class="skills">
+          <li>Microsoft Excel: analysis, validation, reporting</li>
+          <li>Structured data entry and conversion</li>
+          <li>Technical support and troubleshooting</li>
+          <li>Microsoft Office Suite</li>
+        </ul>
+      </div>
+    </div></section>
+
+    <section id="projects"><div class="wrap">
+      <h2>Projects</h2>
+      <p style="color:var(--muted)">My AI agent projects are in progress and will be added here as I build them. Follow along on <a href="https://github.com/GBenjahhar" rel="noopener">GitHub</a>.</p>
+    </div></section>
+
+    <section id="resume"><div class="wrap two">
+      <div>
+        <h2>Resume</h2>
+        <p><a class="btn primary" href="resume.pdf">Download PDF</a></p>
+      </div>
+      <div>
+        <h3 class="sub">Education</h3>
+        <ul class="timeline">
+          <li><b>Bachelor of Computer Science</b><span>University of Nevada, Las Vegas, expected May 2027</span></li>
+          <li><b>Associate of Arts in Computer Science</b><span>College of Southern Nevada, December 2025, GPA 3.9</span></li>
+          <li><b>Associate of Arts in Nursing</b><span>College of Southern Nevada, May 2023, GPA 3.9</span></li>
+        </ul>
+        <h3 class="sub">Experience</h3>
+        <ul class="timeline">
+          <li><b>Ministry of Transportation, Fez, Morocco</b><span>June 2012 to June 2014</span>
+            <ul>
+              <li>Collected, organized, and analyzed engineering and financial data for infrastructure planning and budget proposals.</li>
+              <li>Assisted with cost estimation and report preparation for transportation projects.</li>
+              <li>Performed data entry, validation, and report development in Microsoft Excel.</li>
+            </ul>
+          </li>
+        </ul>
+        <h3 class="sub">Certifications</h3>
+        <ul class="timeline">
+          <li><b>AI Engineering Bootcamp</b><span>Certified AI Career Accelerator, in progress</span></li>
+          <li><b>Certificate of Achievement, Computer Science</b><span>December 2025</span></li>
+          <li><b>Microsoft Office Specialist, Associate</b><span>May 2024</span></li>
+        </ul>
+      </div>
+    </div></section>
+
+    <section id="contact"><div class="wrap two">
+      <div>
+        <h2>Contact</h2>
+        <p>I'm looking for a junior AI engineer position. If you're hiring, I'd like to hear from you.</p>
+      </div>
+      <div class="contact">
+        <a href="mailto:benjahha@unlv.nevada.edu">benjahha@unlv.nevada.edu</a>
+        <a href="https://www.linkedin.com/in/ghita-benjahhar" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/GBenjahhar" rel="noopener">GitHub</a>
+      </div>
+    </div></section>
+  </main>
+
+  <footer>&copy; <span id="yr">2026</span> Ghita Benjahhar. Las Vegas, Nevada.</footer>
+</div>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var items = document.querySelectorAll('#loop li'), i = 0;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { items[0].classList.add('on'); return; }
+  function tick(){
+    items.forEach(function(li){ li.classList.remove('on'); });
+    items[i].classList.add('on');
+    i = (i + 1) % items.length;
+  }
+  tick(); setInterval(tick, 1800);
+})();
+</script>
+</body>
+</html>
